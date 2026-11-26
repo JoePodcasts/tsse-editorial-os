@@ -19,6 +19,45 @@ function guideSourceLink(text, href, className = 'text-link') {
   return anchor;
 }
 
+function guideEvidence(sources, related = false) {
+  const group = el('section', 'guide-evidence');
+  group.append(el('h3', '', related ? 'Related archive passages' : 'From the episode transcript'));
+  for (const [index, source] of sources.entries()) {
+    const card = el('details', 'guide-source-card');
+    card.open = index === 0;
+    const details = [];
+    if ((typeof source.episode === 'number' && Number.isFinite(source.episode)) ||
+        (typeof source.episode === 'string' && source.episode.trim())) details.push('Ep. ' + source.episode);
+    if (typeof source.title === 'string' && source.title.trim()) details.push(source.title);
+    card.append(el('summary', '', details.join(' · ') || 'Transcript source'));
+    if (typeof source.excerpt === 'string' && source.excerpt.trim()) {
+      // Full original passage; no silent truncation or model-written substitute.
+      card.append(el('blockquote', 'guide-excerpt', source.excerpt));
+    } else {
+      card.append(el('p', 'side-label', 'Excerpt unavailable in this response.'));
+    }
+    if (source.speaker) card.append(el('p', 'guide-speaker', source.speaker));
+    const attribution = {
+      explicit: 'Speaker label: Explicit in the transcript',
+      inherited: 'Speaker attribution: Inferred from transcript structure',
+      unknown: 'Speaker attribution: Unknown'
+    }[source.attribution] || 'Speaker attribution: Unknown';
+    card.append(el('p', 'side-label', attribution));
+    if (typeof source.url === 'string' && source.url.trim()) card.append(guideSourceLink('Read original passage →', source.url, 'text-link guide-source'));
+    if (source.episode_url) card.append(guideSourceLink('Listen to official episode ↗', source.episode_url));
+    group.append(card);
+  }
+  return group;
+}
+
+function guideInterpretation(text) {
+  const section = el('section', 'guide-interpretation');
+  section.append(el('h3', '', 'AI interpretation'),
+    el('p', 'side-label', 'Not independently verified against the source.'),
+    el('p', '', text));
+  return section;
+}
+
 function guideReply(turn) {
   const section = el('article', 'guide-turn');
   section.append(el('h2', '', turn.question));
@@ -27,32 +66,19 @@ function guideReply(turn) {
 
   if (data.answer?.text) {
     const response = el('div', 'guide-direct-answer');
-    response.append(el('p', '', data.answer.text));
-
-    if (data.answer.sources?.length) {
-      const evidence = el('div', 'guide-evidence');
-      evidence.append(el('h3', '', 'Supporting transcript evidence'));
-
-      for (const source of data.answer.sources) {
-        const attribution = source.speaker || source.title || 'Transcript';
-        const label = 'Ep. ' + source.episode + ' · ' + attribution;
-        evidence.append(
-          guideSourceLink(label, source.url, 'text-link guide-source')
-        );
-      }
-
-      response.append(evidence);
-    }
-
+    if (data.answer.sources?.length) response.append(guideEvidence(data.answer.sources));
+    response.append(guideInterpretation(data.answer.text));
     section.append(response);
   }
   for (const item of data.recommendations || []) {
     const card = el('section', 'guide-episode');
     card.append(el('h3', '', 'Ep. ' + item.episode + ' · ' + item.title));
     if (item.guests.length) card.append(el('p', 'side-label', item.guests.join(' & ')));
-    if (item.description) card.append(el('p', '', item.description));
-    card.append(guideSourceLink('Listen to the official episode ↗', item.url, 'text-link'));
-    for (const source of item.sources) card.append(guideSourceLink('Read supporting passage →', source.url, 'text-link guide-source'));
+    if (item.sources?.length) card.append(guideEvidence(item.sources, !item.description));
+    if (item.description) card.append(guideInterpretation(item.description));
+    if (!item.sources?.some(source => source.episode_url)) {
+      card.append(guideSourceLink('Listen to the official episode ↗', item.url));
+    }
     section.append(card);
   }
   if (data.suggestions?.length) {
@@ -126,7 +152,7 @@ function guideView() {
         turns.append(reply); examples.remove(); field.value = '';
         label.textContent = 'Ask a follow-up or start a new topic';
         reply.tabIndex = -1; reply.focus();
-        status.textContent = 'Answer ready.';
+        status.textContent = answer.status === 'interpretation_available' ? 'Transcript passages and AI interpretation ready.' : 'Archive response ready.';
       }
     } catch (error) {
       status.textContent = error.message || 'The guide is unavailable. Please try again.';

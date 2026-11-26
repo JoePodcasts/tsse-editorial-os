@@ -252,7 +252,7 @@ class EvidenceFollowupTests(unittest.TestCase):
         self.assertIn(ava, state["passage_ids"])
 
 
-    def test_discovery_does_not_let_model_hide_candidates(self):
+    def test_discovery_displays_cited_interpretations_only(self):
         from unittest.mock import patch
 
         question = "What do investors look for in startup founders?"
@@ -286,27 +286,12 @@ class EvidenceFollowupTests(unittest.TestCase):
                 self.app, {"question": question}
             )
 
-        self.assertEqual(
-            [c["episode_id"] for c in candidates],
-            [c["episode_id"] for c in result["recommendations"]]
-        )
-
-        self.assertEqual(
-            result["state"]["episode_ids"],
-            [c["episode_id"] for c in candidates]
-        )
-
-        descriptions = {
-            c["episode_id"]: c["description"]
-            for c in result["recommendations"]
-        }
-
-        self.assertTrue(descriptions[self.identity])
-        self.assertTrue(any(
-            not text
-            for identity, text in descriptions.items()
-            if identity != self.identity
-        ))
+        self.assertEqual([self.identity], [c["episode_id"] for c in result["recommendations"]])
+        self.assertEqual(result["state"]["episode_ids"], [self.identity])
+        self.assertEqual(result["status"], "interpretation_available")
+        item = result["recommendations"][0]
+        self.assertEqual(item["content_kind"], "ai_interpretation")
+        self.assertEqual(item["sources"][0]["excerpt"], self.app.passage(PID)["text"])
 
 
 if __name__ == "__main__":

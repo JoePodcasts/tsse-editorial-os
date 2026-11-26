@@ -1414,3 +1414,11 @@ main:focus {
     text-align:center
   }
 }
+
+/* Ask: original source text precedes and visually anchors AI interpretation. */
+.guide-source-card { min-width: 0; margin: .75rem 0; padding: .85rem; background: var(--wash); border: 1px solid var(--line); }
+.guide-source-card summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.guide-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; }
+.guide-speaker { margin-bottom: .25rem; font-weight: 600; }
+.guide-interpretation { margin: 1rem 0; padding-top: .5rem; border-top: 1px solid var(--line); }
+.guide-interpretation .side-label { margin-top: .35rem; }

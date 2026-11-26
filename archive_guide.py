@@ -129,6 +129,10 @@ def output_schema(data):
     })
 
 
+class InvalidGeneration(APIError):
+    """Provider returned an unusable response, rather than failing transport."""
+
+
 def complete(instructions, data, token_limit):
     # Only a key from an operator-confirmed Free organization is eligible.
     # Old Gateway credentials and configurable proxy URLs cannot enable billing.
@@ -192,8 +196,10 @@ def complete(instructions, data, token_limit):
             delay = int(retry) if retry.isdigit() and len(retry) <= 8 else 86400
             limits.pause_provider(max(1, delay))
         raise APIError('Free inference is unavailable.', 503) from None
-    except (ValueError, OSError, KeyError, TypeError, IndexError) as exc:
-        trace('rejected', reason='provider_parse_or_transport', error_type=type(exc).__name__)
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+        trace('rejected', reason='provider_parse', error_type=type(exc).__name__)
+        raise InvalidGeneration('The AI response could not be used.', 503) from None
+    except OSError:
         raise APIError('The model is temporarily unavailable. Please try again.', 503) from None
 
 
@@ -411,6 +417,17 @@ def safe_text(text, maximum):
             and not re.search(r'https?://|www\.|<|>|\[\d\d:\d\d|[“”"]', text))
 
 
+def source_excerpt(fresh, choice, evidence):
+    """Expose original words only after the caller reopens and checks identity."""
+    attribution = fresh.get('speaker_attribution') or 'unknown'
+    if attribution not in ('explicit', 'inherited', 'unknown'):
+        attribution = 'unknown'
+    return {'id': evidence['id'], 'url': evidence['url'],
+            'excerpt': fresh['text'], 'episode': choice['episode'],
+            'title': choice['title'], 'episode_url': choice['url'],
+            'speaker': fresh.get('speaker_label'), 'attribution': attribution}
+
+
 def recommendations(app, result, choices):
     offered = {c['episode_id']: c for c in choices}
     raw = result.get('recommendations')
@@ -436,13 +453,13 @@ def recommendations(app, result, choices):
             fresh = app.passage(pid)
             if fresh['episode_id'] != identity or fresh['source_type'] != 'transcript':
                 break
-            sources.append({'id': pid, 'url': allowed[pid]['url']})
+            sources.append(source_excerpt(fresh, c, allowed[pid]))
         if len(sources) != len(refs):
             continue
         # Deliberately no lexical whitelist or approval model. Semantic fidelity
         # is evaluated on actual descriptions; these checks guarantee identity only.
         accepted.append({k: c[k] for k in ('episode_id', 'episode', 'title', 'guests', 'url', 'archive_url')} |
-                        {'description': description.strip(), 'sources': sources})
+                        {'description': description.strip(), 'sources': sources, 'content_kind': 'ai_interpretation'})
         seen.add(identity)
     return accepted
 
@@ -485,10 +502,7 @@ def discovery_cards(app, result, choices):
             )
         } | {
             'description': '',
-            'sources': [{
-                'id': first['id'],
-                'url': first['url']
-            }]
+            'sources': [source_excerpt(fresh, candidate, first)]
         })
 
     return cards
@@ -508,8 +522,8 @@ def grounded_answer(app, result, choices):
 
     if (not isinstance(refs, list)
             or not 1 <= len(refs) <= 3
-            or len(refs) != len(set(refs))
-            or any(not isinstance(pid, str) for pid in refs)):
+            or any(not isinstance(pid, str) for pid in refs)
+            or len(refs) != len(set(refs))):
         return None
 
     allowed = {
@@ -531,17 +545,11 @@ def grounded_answer(app, result, choices):
                 or fresh['source_type'] != 'transcript'):
             return None
 
-        sources.append({
-            'id': pid,
-            'url': evidence['url'],
-            'episode': choice['episode'],
-            'title': choice['title'],
-            'speaker': fresh.get('speaker_label'),
-            'attribution': fresh.get('speaker_attribution', 'unknown')
-        })
+        sources.append(source_excerpt(fresh, choice, evidence))
 
     return {
         'text': content.strip(),
+        'content_kind': 'ai_interpretation',
         'sources': sources
     }
 
@@ -580,6 +588,7 @@ def _answer(app, body, client='local'):
     )
     items, suggestions, direct_answer = [], [], None
     unavailable = False
+    model_items = []
     if mode == 'live' and choices:
         try:
             limits.rate(client)
@@ -594,11 +603,7 @@ def _answer(app, body, client='local'):
                         for e in c['evidence']]}
                     for c in choices]}, 1100)
             model_items = recommendations(app, result, choices)
-            items = (
-                model_items
-                if follow
-                else discovery_cards(app, result, choices)
-            )
+            items = model_items
             if follow and not expand:
                 direct_answer = grounded_answer(app, result, choices)
             raw = result.get('suggestions', [])
@@ -608,29 +613,31 @@ def _answer(app, body, client='local'):
                     if safe_text(s, 100)
                 ))
             trace('discovery_generation', recommended=len(items), suggestions=suggestions)
+        except InvalidGeneration:
+            # Retrieval succeeded; invalid generation is not a retrieval miss.
+            pass
         except (APIError, sqlite3.Error, OSError) as exc:
             trace('fallback', error_type=type(exc).__name__, status=getattr(exc, 'status', None))
             unavailable = True
             mode = 'archive'
-    if mode != 'live':
-        items = [{k: c[k] for k in ('episode_id', 'episode', 'title', 'guests', 'url', 'archive_url')} |
-                 {'description': '', 'sources': [{'id': e['id'], 'url': e['url']} for e in c['evidence']]}
-                 for c in (choices[:3] if follow else choices)]
-    if unavailable:
-        message = 'AI explanations are temporarily unavailable. Here are the archive matches.'
+    if not choices:
+        status = 'no_matches'
+        message = "We couldn't find a matching passage in the current archive. Try a different question or broader wording."
+    elif unavailable:
+        status = 'service_unavailable'
+        message = 'AI explanations are temporarily unavailable. You can still explore the related archive passages below.'
     elif mode == 'mock':
-        message = 'Archive search matches — live conversational descriptions are not enabled.'
-    elif direct_answer:
+        status = 'archive_only'
+        message = 'Related archive passages — AI interpretation is not enabled.'
+    elif direct_answer or model_items:
+        status = 'interpretation_available'
         message = ''
-    elif items:
-        message = (
-            'Here are the transcript matches found by the archive. '
-            'Descriptions are available where the AI supplied verified supporting passages.'
-            if not follow
-            else 'Here are some conversations to explore.'
-        )
     else:
-        message = 'This search did not find a sufficiently relevant conversation to recommend. Try a more specific question or explore the related archive search.'
+        status = 'explanation_rejected'
+        message = "We found related transcript passages, but couldn't provide a usable AI interpretation for this request."
+    if choices and not (direct_answer or model_items):
+        # Bounded related matches, not evidence proving a rejected answer.
+        items = discovery_cards(app, {'recommendations': []}, choices[:3])
     answer_sources = direct_answer['sources'] if direct_answer else []
 
     # Keep evidence from direct answers even when no episode cards appear.
@@ -660,7 +667,7 @@ def _answer(app, body, client='local'):
         'passage_ids': list(dict.fromkeys(source_ids))[:8],
         'suggestions': suggestions
     }
-    return {'mode': mode, 'topic': topic, 'message': message,
+    return {'mode': mode, 'status': status, 'topic': topic, 'message': message,
             'answer': direct_answer, 'recommendations': items,
             'suggestions': suggestions, 'state': state,
             'search': '/?' + urlencode({'q': concepts[0] or question[:300]})}
@@ -723,6 +730,8 @@ def handle(handler, app, public=False):
             raise APIError('Invalid JSON question.') from None
         handler.respond(200, answer(app(), body, client))
     except APIError as exc:
-        handler.respond(exc.status, {'error': str(exc)})
+        handler.respond(exc.status, {'error': str(exc), 'status': (
+            'input_error' if exc.status in (400, 403, 404, 405, 413, 415, 422)
+            else 'request_limited' if exc.status == 429 else 'service_unavailable')})
     except Exception:
-        handler.respond(503, {'error': 'The guide could not verify its sources. Please try again.'})
+        handler.respond(503, {'error': 'The guide could not verify its sources. Please try again.', 'status': 'source_unavailable'})
