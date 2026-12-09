@@ -1,31 +1,31 @@
 {
-  "catalogue_records": 197,
+  "catalogue_records": 198,
   "catalogue_sync_complete": true,
   "changes": {
     "changed": 0,
     "new": 1,
     "not_seen": 0,
-    "unchanged": 196
+    "unchanged": 197
   },
-  "checked_at": "2026-11-10T20:56:26.359998+00:00",
+  "checked_at": "2026-12-09T00:53:36.183307+00:00",
   "conflicting_episode_numbers": 0,
   "coverage": {
     "ambiguous_colon_prefix_transcripts": 35,
     "intelligence": 56,
     "legacy_strict_validator_rejected": 2,
     "legacy_transcripts": 56,
-    "locally_preserved_transcripts": 197,
-    "markdown_documents": 197,
-    "metadata": 197,
+    "locally_preserved_transcripts": 198,
+    "markdown_documents": 198,
+    "metadata": 198,
     "multiple_turns_single_html_paragraph": 4,
-    "official_speaker_labelled_transcripts": 197,
-    "official_timestamped_transcripts": 118,
-    "official_transcripts": 197,
-    "parseable_speaker_labelled_transcripts": 197,
-    "show_notes": 197,
-    "speaker_labelled_transcripts": 197,
-    "summary": 197,
-    "timestamped_transcripts": 118,
+    "official_speaker_labelled_transcripts": 198,
+    "official_timestamped_transcripts": 119,
+    "official_transcripts": 198,
+    "parseable_speaker_labelled_transcripts": 198,
+    "show_notes": 198,
+    "speaker_labelled_transcripts": 198,
+    "summary": 198,
+    "timestamped_transcripts": 119,
     "unusual_transcript_formats": 6
   },
   "duplicate_identities": 0,
@@ -37,23 +37,23 @@
   "ingestion": {
     "accepted": 21,
     "checkpoint_reused": 0,
-    "duration_seconds": 13.898,
+    "duration_seconds": 15.237,
     "failures": [],
     "http_requests": 24,
     "interrupted": false,
     "queued": 21,
-    "skipped_accepted": 176,
-    "started_at": "2026-11-10T20:55:59.195118+00:00",
+    "skipped_accepted": 177,
+    "started_at": "2026-12-09T00:53:11.581113+00:00",
     "validation": {
       "export_round_trip": "passed",
-      "records": 197,
+      "records": 198,
       "source_fidelity": "passed",
       "valid": true
     }
   },
   "latest": {
-    "episode_number": 197,
-    "published_at": "2026-11-10T04:00:00-08:00"
+    "episode_number": 198,
+    "published_at": "2026-12-08T04:00:00-08:00"
   },
   "missing_metadata": {
     "artwork_url": [
@@ -62,28 +62,28 @@
   },
   "official_source_states": {
     "show_notes": {
-      "available": 197
+      "available": 198
     },
     "transcript": {
-      "available": 197
+      "available": 198
     }
   },
-  "published_episodes": 197,
+  "published_episodes": 198,
   "retrieval_failures": 0,
   "schema_version": 1,
   "search": {
-    "corpus_sha256": "e1959edc8555e4041d698ae90281d278017d1b97d839a505ab5dcebd3be6d0e7",
-    "documents": 21986,
-    "index_bytes": 58687488,
-    "index_sha256": "91619086553eaa55041f443fba38b8f65ba3c3b9f63d7ad50a6d2d3108db5cd8",
-    "input_fingerprint": "1d5c53cacc22996db5887ea351a3d37d96c18d59363c453e1ed6143828cc923a",
+    "corpus_sha256": "485e8760c6880da6c9d622ffed2d3694cf96cf326b8af935253d8b7b4c5d81ce",
+    "documents": 22142,
+    "index_bytes": 59056128,
+    "index_sha256": "a0326741b9d4bcdce348888aa634ff061028b42d478d06a512f68ba7c516084b",
+    "input_fingerprint": "1a671374817eae1e19f7fb02788b4abf033c6b27e803e5fb0eb101aca7a6c0a8",
     "method": "lexical-v2",
     "schema_version": 1,
-    "searchable_metadata_records": 197,
-    "searchable_show_note_documents": 197,
-    "searchable_show_note_passages": 2231,
-    "searchable_transcript_episodes": 197,
-    "searchable_transcript_passages": 18770,
+    "searchable_metadata_records": 198,
+    "searchable_show_note_documents": 198,
+    "searchable_show_note_passages": 2238,
+    "searchable_transcript_episodes": 198,
+    "searchable_transcript_passages": 18914,
     "status": "current"
   },
   "transcript_structure": [
@@ -345,6 +345,29 @@
       ],
       "short_source_labels": [],
       "source_turn_labels": 25,
+      "unparsed_label_candidates": [],
+      "untimed": false,
+      "unusual": false
+    },
+    {
+      "all_colon_candidates_name_like": true,
+      "episode_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "episode_number": 198,
+      "has_labels": true,
+      "has_timestamps": true,
+      "html_paragraphs": 144,
+      "label_accuracy": "unverified",
+      "labels_parseable": true,
+      "legacy_strict_validator_accepts": true,
+      "line_parser_missed_labels": [],
+      "multiple_turns_single_paragraph": false,
+      "possible_label_candidates": 52,
+      "raw_labels": [
+        "Gopi Rangan",
+        "Lak Ananth"
+      ],
+      "short_source_labels": [],
+      "source_turn_labels": 52,
       "unparsed_label_candidates": [],
       "untimed": false,
       "unusual": false
@@ -4709,7 +4732,7 @@
   ],
   "validation": {
     "export_round_trip": "passed",
-    "records": 197,
+    "records": 198,
     "source_fidelity": "passed",
     "valid": true
   },

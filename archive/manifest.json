@@ -1665,6 +1665,146 @@
       }
     }
   },
+  "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6": {
+    "detail": {
+      "availability": "available",
+      "current_version": {
+        "media_type": "application/json; charset=utf-8",
+        "path": "sources/09e8419d-f990-4b73-82d6-8c97f7e1acb6/detail/2d2883e2531f5b9923c15834995f35ce36c80975c8a7f45dad0c7a1b6af9e159.json",
+        "retrieved_at": "2026-12-09T00:53:11.847563+00:00",
+        "sha256": "2d2883e2531f5b9923c15834995f35ce36c80975c8a7f45dad0c7a1b6af9e159",
+        "validation": "accepted_source",
+        "validation_method": "archive-v1"
+      },
+      "episode_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "kind": "detail",
+      "layer": "official_source",
+      "remote_id": "09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "retrieval_status": "success",
+      "source_field": null,
+      "source_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6:detail",
+      "source_url": "https://api.simplecast.com/episodes/09e8419d-f990-4b73-82d6-8c97f7e1acb6"
+    },
+    "intelligence": {
+      "availability": "not_found_locally",
+      "kind": "intelligence",
+      "layer": "editorial_intelligence"
+    },
+    "markdown_path": "exports/episodes/09e8419d-f990-4b73-82d6-8c97f7e1acb6.md",
+    "metadata": {
+      "availability": "available",
+      "current_version": {
+        "media_type": "application/json; charset=utf-8",
+        "path": "sources/09e8419d-f990-4b73-82d6-8c97f7e1acb6/metadata/5affd5c31ce21a8d12b33ec6bc3b696545b0af09f050502c16e587aa1adb2565.json",
+        "retrieved_at": "2026-12-09T00:53:10.645685+00:00",
+        "sha256": "5affd5c31ce21a8d12b33ec6bc3b696545b0af09f050502c16e587aa1adb2565",
+        "validation": "accepted_source",
+        "validation_method": "archive-v1"
+      },
+      "episode_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "kind": "metadata",
+      "layer": "official_source",
+      "remote_id": "09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "retrieval_status": "success",
+      "source_field": null,
+      "source_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6:metadata",
+      "source_url": "https://api.simplecast.com/podcasts/8a5f01b8-f271-4de0-b289-c224dc4fce0a/episodes"
+    },
+    "newsletter": {
+      "availability": "not_checked",
+      "kind": "newsletter"
+    },
+    "show_notes": {
+      "availability": "available",
+      "current_version": {
+        "media_type": "text/html; charset=utf-8",
+        "path": "sources/09e8419d-f990-4b73-82d6-8c97f7e1acb6/show_notes/5a433b5b022a2719f80440c55ec1392f034780f681f00833a72946a35be95936.html",
+        "retrieved_at": "2026-12-09T00:53:11.847563+00:00",
+        "sha256": "5a433b5b022a2719f80440c55ec1392f034780f681f00833a72946a35be95936",
+        "validation": "accepted_source",
+        "validation_method": "archive-v1"
+      },
+      "derived_text": {
+        "extractor_version": "archive-v1",
+        "path": "derived/text/09e8419d-f990-4b73-82d6-8c97f7e1acb6/5a433b5b022a2719f80440c55ec1392f034780f681f00833a72946a35be95936.txt",
+        "sha256": "0e4ca56b34edaba7d9543301599850be93c9ead6ee9923f58f3fdd3fbffa7e5e"
+      },
+      "episode_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "kind": "show_notes",
+      "layer": "official_source",
+      "remote_id": "09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "retrieval_status": "success",
+      "source_field": "/long_description",
+      "source_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6:show_notes",
+      "source_url": "https://api.simplecast.com/episodes/09e8419d-f990-4b73-82d6-8c97f7e1acb6"
+    },
+    "social": {
+      "availability": "not_checked",
+      "kind": "social"
+    },
+    "structured_transcript": {
+      "availability": "available",
+      "kind": "structured_transcript",
+      "path": "derived/segments/09e8419d-f990-4b73-82d6-8c97f7e1acb6/segments-v2/9b34889824a65ee1f14b76dc457f5ae495ad7f2c4e1258fbdba16df47d9e4d71.json",
+      "sha256": "7d1eb50825a71e7d44f0072a1b7d256cb1a678e148354e3a4fe2a227ab5674c2"
+    },
+    "summary": {
+      "availability": "available",
+      "current_version": {
+        "media_type": "text/plain; charset=utf-8",
+        "path": "sources/09e8419d-f990-4b73-82d6-8c97f7e1acb6/summary/0f5f6c61062b30f8922a3c5ab03e27918e12be8b525baa66e9c43fcf55568d97.txt",
+        "retrieved_at": "2026-12-09T00:53:10.645685+00:00",
+        "sha256": "0f5f6c61062b30f8922a3c5ab03e27918e12be8b525baa66e9c43fcf55568d97",
+        "validation": "accepted_source",
+        "validation_method": "archive-v1"
+      },
+      "episode_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "kind": "summary",
+      "layer": "official_source",
+      "remote_id": "09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "retrieval_status": "success",
+      "source_field": "/description",
+      "source_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6:summary",
+      "source_url": "https://api.simplecast.com/podcasts/8a5f01b8-f271-4de0-b289-c224dc4fce0a/episodes"
+    },
+    "transcript": {
+      "availability": "available",
+      "current_version": {
+        "media_type": "text/html; charset=utf-8",
+        "path": "sources/09e8419d-f990-4b73-82d6-8c97f7e1acb6/transcript/9b34889824a65ee1f14b76dc457f5ae495ad7f2c4e1258fbdba16df47d9e4d71.html",
+        "retrieved_at": "2026-12-09T00:53:11.847563+00:00",
+        "sha256": "9b34889824a65ee1f14b76dc457f5ae495ad7f2c4e1258fbdba16df47d9e4d71",
+        "validation": "accepted_source",
+        "validation_method": "archive-v1"
+      },
+      "derived_text": {
+        "extractor_version": "archive-v1",
+        "path": "derived/text/09e8419d-f990-4b73-82d6-8c97f7e1acb6/9b34889824a65ee1f14b76dc457f5ae495ad7f2c4e1258fbdba16df47d9e4d71.txt",
+        "sha256": "551b7bc893d80d2f2101f2f85336a817787482277d9ccb3e3c82d7ef713ba857"
+      },
+      "episode_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "kind": "transcript",
+      "layer": "official_source",
+      "remote_id": "09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "retrieval_status": "success",
+      "source_field": "/transcription",
+      "source_id": "simplecast:09e8419d-f990-4b73-82d6-8c97f7e1acb6:transcript",
+      "source_url": "https://api.simplecast.com/episodes/09e8419d-f990-4b73-82d6-8c97f7e1acb6",
+      "speaker_labels": {
+        "accuracy": "unverified",
+        "parseability": "partial",
+        "raw_labels": [
+          "Lak Ananth",
+          "Gopi Rangan"
+        ],
+        "state": "present"
+      },
+      "timestamps": {
+        "coverage": "partial",
+        "state": "present"
+      }
+    }
+  },
   "simplecast:0adb8f6a-0593-45b7-9c59-d32206c375db": {
     "detail": {
       "availability": "available",
