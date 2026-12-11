@@ -24,7 +24,8 @@ function guideEvidence(sources, related = false) {
   group.append(el('h3', '', related ? 'Related archive passages' : 'From the episode transcript'));
   for (const [index, source] of sources.entries()) {
     const card = el('details', 'guide-source-card');
-    card.open = index === 0;
+    // With no interpretation, let visitors compare the source words directly.
+    card.open = related || index === 0;
     const details = [];
     if ((typeof source.episode === 'number' && Number.isFinite(source.episode)) ||
         (typeof source.episode === 'string' && source.episode.trim())) details.push('Ep. ' + source.episode);

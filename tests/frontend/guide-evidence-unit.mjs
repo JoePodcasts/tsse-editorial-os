@@ -88,6 +88,29 @@ check('Long passages retain all wording and use wrapping, not hidden clipping', 
   assert.equal(nodes.filter(n => n.tag === 'details').filter(n => n.open).length, 1);
 });
 
+check('Follow-up fallbacks show every available passage before source navigation', () => {
+  const sources = [source, {...source, id: 'second', excerpt: 'A different original passage.',
+    url: '/episodes/example/transcript?passage=second'}];
+  for (const status of ['service_unavailable', 'explanation_rejected', 'archive_only']) {
+    const rendered = context.guideReply({question: 'Tell me more', answer: {...reply,
+      status, answer: null, recommendations: [{episode: 164, title: 'Title', guests: [],
+        description: '', sources}]}});
+    const nodes = flatten(rendered);
+    const cards = nodes.filter(n => n.tag === 'details');
+    assert.equal(cards.length, sources.length);
+    assert(cards.every(n => n.open));
+    assert.deepEqual(nodes.filter(n => n.tag === 'blockquote').map(n => n.textContent),
+      sources.map(s => s.excerpt));
+    assert.match(text(rendered), /Related archive passages/);
+    assert(!text(rendered).includes('AI interpretation'));
+    for (const s of sources) {
+      const anchor = nodes.find(n => n.href === s.url);
+      assert.equal(anchor.target, '_blank');
+      assert.equal(anchor.rel, 'noopener noreferrer');
+    }
+  }
+});
+
 context.guideView();
 const form = flatten(main).find(n => n.tag === 'form');
 const field = flatten(form).find(n => n.tag === 'textarea');
