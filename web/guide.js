@@ -9,7 +9,14 @@ const guideExamples = [
   'What do investors look for in founders?',
   'How can I validate a startup idea?',
   'What mistakes do first-time founders make?',
-  'What have TSSE guests said about artificial intelligence?'
+  'What have TSSE guests said about artificial intelligence?',
+  'How do startups find their first customers?',
+  'What is product-market fit?',
+  'How do founders build strong relationships with investors?',
+  'How do investors evaluate startups during due diligence?',
+  'What makes a compelling startup pitch?',
+  'How can startups grow without losing focus?',
+  'How do investors decide which industries to invest in?'
 ];
 
 function guideSourceLink(text, href, className = 'text-link') {
@@ -123,12 +130,30 @@ function guideView() {
   const status = el('p', '', guidePending ? 'Checking archive passages…' : ''); status.setAttribute('role', 'status');
   send.disabled = guidePending;
   form.append(label, field, send, status);
-  const examples = el('div', 'guide-examples');
-  for (const prompt of guideExamples) {
+  const examples = el('section', 'guide-starters');
+  const heading = el('h2', '', 'What would you like to explore?');
+  heading.id = 'guide-starters-heading';
+  examples.setAttribute('aria-labelledby', heading.id);
+  const questions = el('div', 'guide-examples');
+  const moreQuestions = el('div', 'guide-examples guide-more-questions');
+  moreQuestions.id = 'guide-more-questions';
+  moreQuestions.hidden = true;
+  for (const [index, prompt] of guideExamples.entries()) {
     const button = el('button', '', prompt); button.type = 'button';
     button.onclick = () => { field.value = prompt; field.focus(); };
-    examples.append(button);
+    (index < 5 ? questions : moreQuestions).append(button);
   }
+  const toggle = el('button', 'guide-questions-toggle', 'Show more questions');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', moreQuestions.id);
+  toggle.onclick = () => {
+    moreQuestions.hidden = !moreQuestions.hidden;
+    toggle.setAttribute('aria-expanded', String(!moreQuestions.hidden));
+    toggle.textContent = moreQuestions.hidden ? 'Show more questions' : 'Show fewer questions';
+  };
+  examples.append(heading, el('p', '', 'Choose a question to get started, or write your own above.'),
+    questions, moreQuestions, toggle);
   area.append(turns, form);
   if (!guideTurns.length) area.append(examples);
   main.append(area);

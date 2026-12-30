@@ -1328,6 +1328,11 @@ main:focus {
 .guide-form [role=status]:empty { margin: 0; }
 .guide-examples { display: flex; flex-wrap: wrap; gap: .5rem; }
 .guide-examples button { text-align: left; background: var(--wash); }
+.guide-starters h2 { font-size: 1.25rem; margin-bottom: .35rem; }
+.guide-starters > p { margin-bottom: 1rem; color: var(--muted); line-height: 1.5; }
+.guide-starters .guide-examples button { max-width: 100%; overflow-wrap: anywhere; }
+.guide-more-questions { margin-top: .5rem; }
+.guide-questions-toggle { margin-top: .75rem; padding: .65rem 0; background: transparent; color: var(--teal); text-decoration: underline; text-underline-offset: 4px; }
 .guide-turn { overflow-wrap: anywhere; }
 .guide-turn h2 { margin-top: 0; }
 .guide-turn h3 { font-size: 1.05rem; margin-bottom: 0; }
@@ -1422,3 +1427,8 @@ main:focus {
 .guide-speaker { margin-bottom: .25rem; font-weight: 600; }
 .guide-interpretation { margin: 1rem 0; padding-top: .5rem; border-top: 1px solid var(--line); }
 .guide-interpretation .side-label { margin-top: .35rem; }
+
+/* Keep additional Ask questions hidden until expanded. */
+.guide-more-questions[hidden] {
+  display: none;
+}
